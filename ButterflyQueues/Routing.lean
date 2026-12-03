@@ -10,8 +10,9 @@ set_option linter.style.header false
 /-!
 # Shared routing of departure events
 
-Restricting two departure sequences to shared routing positions preserves time order.
-Routing marks are indexed by departure order, independently of packet identities.
+Restricting two event sequences to shared positions preserves time order.
+The butterfly applies routing marks by local arrival order before enqueueing;
+marks are not attached to fixed packet identities across coupled networks.
 -/
 
 public section
@@ -137,5 +138,13 @@ theorem le_routedArrivals {T : Type*} [Preorder T] [OrderTop T]
     exact h _
   · simp only [routedArrivals, ite_eq_right hk]
     exact le_top
+
+/-- An infinite port stream has no padded events. -/
+theorem routedArrivals_eq_of_infinite {T : Type*} [Preorder T] [OrderTop T]
+    (routing : ℕ → Bool) (port : Bool) (arrival : ℕ → T)
+    (hInfinite : (Set.ofPred (fun i => routing i = port)).Infinite) (n : ℕ) :
+    routedArrivals routing port arrival n = arrival (Nat.nth (fun i => routing i = port) n) := by
+  have hEvent : HasPortEvent routing port n := fun hFinite => (hInfinite hFinite).elim
+  simp only [routedArrivals, ite_eq_left hEvent, selectDepartures]
 
 end ButterflyQueues

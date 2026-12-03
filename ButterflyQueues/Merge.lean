@@ -35,6 +35,15 @@ def mergeArrivals (left right : ℕ → Time) : ℕ → Time
   | n + 1 => max (mergeArrivals (arrivalTail left) right n)
       (mergeArrivals left (arrivalTail right) n)
 
+omit [LinearOrder Time] in
+@[simp] theorem arrivalTail_apply (arrival : ℕ → Time) (n : ℕ) :
+    arrivalTail arrival n = arrival (n + 1) := by rfl
+
+@[simp] theorem mergeArrivals_succ (left right : ℕ → Time) (n : ℕ) :
+    mergeArrivals left right (n + 1) =
+      max (mergeArrivals (arrivalTail left) right n)
+        (mergeArrivals left (arrivalTail right) n) := by rfl
+
 /-- Advancing both input streams advances every merged arrival. -/
 theorem mergeArrivals_mono
     (earlyLeft earlyRight lateLeft lateRight : ℕ → Time)
