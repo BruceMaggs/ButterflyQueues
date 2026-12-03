@@ -1,1 +1,11 @@
 import ButterflyQueues.Basic
+import ButterflyQueues.Routing
+import ButterflyQueues.Merge
+import ButterflyQueues.Fifo
+import ButterflyQueues.Butterfly
+import ButterflyQueues.FifoNetwork
+import ButterflyQueues.ServiceComparison
+import ButterflyQueues.FirstLevelConversion
+import ButterflyQueues.StationaryComparison
+import ButterflyQueues.LittleLaw
+import ButterflyQueues.Campbell
