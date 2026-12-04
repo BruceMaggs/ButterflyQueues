@@ -17,11 +17,16 @@ time. If lambda * max(p, 1-p) < 1, the intended stationary bound at every switch
 Q counts the packets in both output queues, including packets in service.
 The complete end-to-end theorem is still under development.
 
-The complete two-sided stationary butterfly construction is also unfinished.
-For positive source rate and 0 < p < 1, regular first-level departure
-representations and a pathwise finite-depth construction with proved backward
-drift are now checked. The joint real-time stationary network law, deterministic
-routing boundary cases, and the final expected queue-size bound remain unfinished.
+The stationary output-law construction now covers every nonnegative source
+rate and routing probability satisfying the target strict load condition.
+The interior uses the stationary two-port extension; deterministic routing
+uses active FIFO families with empty unused ports; zero arrivals give the
+empty network. For positive rate, 0 < p < 1, and positive dimension, continuous-time
+joint workload convergence from every fixed finite initial queue configuration
+is now proved with a common stationary limit and the prescribed source/routing
+law. Boundary convergence, a wrapper for arbitrary random finite initial laws,
+full packet/population accounting, and the final expected queue-size bound remain
+unfinished.
 
 ## Build
 
@@ -90,9 +95,13 @@ used in the development modules.
 
 1. Connect the exponential-renewal source to the independent-Poisson interval
    count characterization. Its real-time stationary law is already constructed.
-2. Assemble the full joint real-time law on the concrete indexed network,
-   including selected-departure relabeling and measurable full-measure path
-   spaces. Merge-coordinate measurability and real-time covariance are proved.
+2. Connect the concrete stationary-layer construction to complete network
+   packet/cut accounting and the earlier selected-event FIFO definitions.
+   `ConcreteInitialLayer.lean` now initializes the indexed measure-preserving
+   input from the equilibrium source law and constructs every service layer.
+   The extension preserves the upstream law and proves old/new outputs jointly
+   stationary. A single full-network marked-packet/population interface still
+   needs to be assembled for the eventual expectation comparison.
 3. Complete identification with the existing selected-event FIFO and finite
    initially empty network definitions. The new indexed first-level departures
    represent the existing stationary marked departure measures exactly.
@@ -101,8 +110,9 @@ used in the development modules.
    regular finite-depth remote-past constructions are now proved for positive
    source rate and 0 < p < 1. These do not alone establish full network
    convergence or finite stationary mean queue size.
-5. Handle zero source rate and deterministic routing p = 0 or p = 1 throughout
-   the network. Empty port streams require an optional/empty-stream interface.
+5. Connect the boundary constructors to the final queue-population comparison
+   when that interface is assembled. The stationary output laws themselves now
+   include zero source rate and deterministic routing, with empty unused ports.
 6. Prove the unit-work PS equilibrium and Poisson-output results, butterfly
    ancestry/independence, and the consecutive-level decomposition.
 7. Connect packet-presence accounting, the expected level-delay increment
@@ -197,4 +207,434 @@ and final queue-size bound remain unfinished.
 
 These rate/representation closure results currently require rate > 0 and
 0 < p < 1. They establish pathwise construction and backward stability; the
-full joint real-time stationarity and convergence claims remain separate.
+concrete initial indexed real-time flow and convergence claims remain
+separate. The general stationary extension is now supplied below.
+
+
+## Stationary layer extension
+
+`SelectionRelabel.lean` proves that changing the local arrival label origin
+induces a measurable integer change of origin in each selected output stream.
+The shifts preserve recurrent marks and satisfy the composition rule.
+`RoutedDepartureCovariance.lean` transfers this identity to actual indexed
+FIFO departures, simultaneously for all real-time shifts on an almost-sure
+set of paths.
+
+`FullMeasureSubtype.lean` transfers a probability measure and its preserving
+maps to a measurable full-measure subset. `SeparatedStream.lean` turns unit
+separation into a regular bilateral stream. `RegularRoutedOutput.lean`
+constructs a measurable, time-shift-invariant full-measure space of regular
+output paths and packages it as the next `StationaryButterflyStep.Input`.
+Its probability law is preserved, and the required backward-rate invariant
+is derived from the upstream rates and the target load condition.
+
+`StationaryLayerClosure.lean` bundles these inputs, laws, and rates. Its
+`next` constructor and finite-stage `iterate` build downstream stationary
+layers for rate > 0 and 0 < p < 1. The projection onto the upstream trajectory
+preserves its law and commutes with real-time shifts. `jointLaw_stationary`
+proves stationarity of the old and new output configurations together; this
+is a joint-law statement, not an inference from stationary marginals.
+
+The initial `Layer` is now supplied by `ConcreteInitialLayer.lean` below.
+The final queue-size theorem remains unfinished.
+
+
+## Concrete initial stationary layer
+
+`CanonicalDeparture.lean` constructs a measurable canonical enumeration of a
+unit-separated departure point process. Each half-open unit interval contains
+at most one departure; its occupied interval and event moment recover the
+actual event. Lean proves that the resulting enumeration recovers the original
+stream up to one integer relabeling, preserves its counting measure and
+backward rate, and transforms correctly under real-time translation.
+
+`ConcreteInitialLayer.lean` applies this construction to the existing first-level
+stationary departure measures. The encoded law is proved to be the image of the
+concrete exponential-gap/Bernoulli cycle-occupation sampling law. Canonical
+re-enumeration of translated point measures gives a measurable, law-preserving
+real-time shift with measurable label offsets. Restricting to the proved
+full-measure space of unit-separated paths supplies an actual
+`StationaryLayerClosure.Layer`, including its probability law and rate invariant.
+No supplied initial stationary-layer hypothesis remains in this constructor.
+
+`serviceLayer` extends that concrete layer along the appropriate butterfly
+stage prefix. `serviceLayer_stationary` proves stationary output configuration
+laws at every service level. These results require positive source rate,
+0 < p < 1, and the target load condition. They do not yet prove Walrand-style
+convergence, the independent-Poisson interval-count characterization, or the
+final expected queue-size bound.
+
+
+## Zero-arrival and deterministic-routing cases
+
+`BoundaryInputs.lean` generalizes first-level regular departure representations
+so only the port being enumerated needs positive probability. At p = 0 or 1,
+it proves all routing marks equal the active port almost surely and the
+inactive marked process is empty. The load condition reduces to rate < 1.
+
+`CanonicalStationaryFamily.lean` provides a general canonical indexed family
+constructor from a stationary point-process law and concrete separated-stream
+representations. Its observed point-process law is proved equal to the original
+law. This avoids introducing dummy events for zero-probability ports.
+
+`BoundaryFifoFamily.lean` initializes the active family from the concrete
+first-level endpoint law and extends along the active port's address
+permutation. At p = 0 this is the same address; at p = 1 it flips the stage bit.
+Each next output is the actual remote-past unit FIFO departure sequence and
+satisfies its FIFO recurrence. Probability, real-time covariance, backward
+rates, and negative backward drift are derived. Iteration constructs all
+service levels when 0 < rate < 1. No second incoming traffic stream is added.
+
+`StationaryBoundaryNetwork.lean` packages explicit empty ports as zero point
+measures and proves their laws are Dirac masses at zero. At rate zero it
+constructs the all-empty stationary network; the original independent source
+law is also proved to be the all-empty Dirac law. Empty packet records have
+zero population and expected population at every time. The target expression
+is zero at rate zero and reduces to rate/(1-rate) at either routing endpoint.
+
+Its `network` constructor combines the zero, deterministic, and interior
+cases under the original strict load condition, with a probability law and
+real-time stationarity proved at every service level. `network_zero`,
+`network_p_zero`, and `network_p_one` identify the chosen branches. The critical
+endpoint rate = 1 is explicitly excluded by the strict load condition.
+These constructions do not assert Walrand-style convergence or complete the
+remaining expected queue-size bound for positive rates.
+
+Finite-initial-state convergence groundwork:
+`FifoInitialState.lean` defines unit FIFO departures with an arbitrary finite
+initial clearance time. Negative forward drift implies eventual exact coupling
+for any two clearances. Different finite arrival prefixes are also forgotten
+when their aligned common tail has mean interarrival time greater than one.
+Restart, rate preservation, and measurability are proved.
+
+`FinitePastCoupling.lean` proves exact finite-lookback coupling to the Loynes
+workload, uniformly over bounded nonnegative initial workloads. A single
+lookback suffices for finitely many queues and observation labels. For
+measurable random inputs this yields joint convergence in distribution of the
+finite workload vector, allowing dependent inputs and initial workloads.
+These are fixed-input queue results. Propagating finite initial packet effects
+through downstream merges and routing, and obtaining real-time full-network
+convergence independent of every admissible finite initial state, remain open
+formalization steps. No full Walrand stability theorem is asserted here.
+
+## Downstream finite-state coupling
+
+`TailCoupling.lean` proves that chronological merging preserves equality after
+finite, possibly different arrival prefixes. Routing by local arrival order
+preserves the aligned tails with the appropriate per-port count offsets.
+A canonical alignment is measurable from upstream streams. Shifting fresh
+bilateral iid routing marks by this alignment preserves their joint product
+law and independence from upstream input. This is a new coupling for stability;
+it does not assert that unshifted routing marks synchronize different counts.
+
+`DownstreamCoupling.lean` represents initially queued packets by finite,
+ordered departure prefixes and a finite clearance time. Empty and busy states
+(with arbitrary finite waiting count and residual service) have explicit
+constructors. New arrivals use the actual unit FIFO recurrence. The coupled
+network recursively follows the butterfly's straight and flipped predecessors.
+For 0 < p < 1 and mean gap > max(p,1-p), `network_good` proves common arrival
+tails at every level and preserves the forward rate, including the effects
+of initial packets on downstream traffic.
+
+`QueueStateCoupling.lean` passes from event tails to real-time unfinished work.
+`networkWorkload_eventually_eq` proves that one finite real time suffices for
+exact workload equality at every queue in the finite network. Workload is
+measurable and finite for positive forward arrival-gap limits. The conditional
+`network_convergence_of_stationary_comparison` derives joint convergence in
+distribution along arbitrary real times tending to infinity, given a
+measurable comparator with the specified stationary joint workload law.
+
+The full Walrand stability theorem remains unfinished. In particular, the
+concrete two-sided stationary construction must still be identified with this
+finite-initial-state comparator, and its full joint workload law must be
+verified under the successive routing relabelings. These are explicit missing
+connections; the conditional convergence theorem does not discharge them.
+The convergence arguments for p = 0, p = 1, and zero arrival rate also remain
+to be connected to the previously constructed stationary boundary laws.
+
+`BilateralQueueRestriction.lean` proves that cutting any all-time FIFO
+trajectory at an arrival label gives exactly the finite-clearance FIFO
+recurrence, with clearance max(0, previous departure). Its `bilateralInitial`
+record retains a finite interval of initially queued jobs' departure times;
+`bilateral_output_restriction` identifies the entire future output, including
+that prefix, with the all-time output. The Loynes construction is a corollary.
+
+`RoutedFifoRecursion.lean` proves that no selected mark lies between consecutive
+bilateral port indices. It then derives the exact unit FIFO recurrence on the
+selected port arrivals from the aggregate routed-work construction, including
+arbitrarily many intervening arrivals to the other port. Its restriction
+theorem applies the finite-clearance representation directly to these concrete
+routed stationary outputs. Selecting measurable time-zero cuts, identifying
+all downstream restrictions jointly, and closing the stationary comparison
+law are still required for the unconditional Walrand theorem.
+
+`StreamTimeCut.lean` constructs measurable first-event-after-time labels for
+regular bilateral streams, and derives a finite `initialAtZero` state from
+an all-time FIFO trajectory. No initial length or clearance bound is assumed.
+Its future output is proved equal to the positive-time all-time output.
+
+`StationaryWorkloadLaw.lean` defines all-time unfinished work, proves its
+finiteness and measurability, and derives a stationary joint workload law from
+a common measure-preserving time shift. It also proves exact equality between
+the time-zero finite-clearance workload and the all-time workload at every
+nonnegative real time. The remaining connections above are therefore now
+partly discharged locally; the full butterfly joint-law identification and
+boundary convergence remain unfinished.
+
+`StationaryQueueWorkload.lean` instantiates the joint-workload stationarity
+result for the existing concrete downstream extension on its probability-one
+sample space. Selected arrival and departure labels have the same covariance
+offset, so the workload vector of all output queues in that extension has the
+same law at every real time. This discharges the local downstream workload-law
+obligation, but does not yet identify one joint comparator containing the
+first service level and every downstream level with the coupled finite-state
+network. That global connection, boundary convergence, and the final queue-size
+bound remain unfinished.
+
+## One joint stationary workload process
+
+`MarkedWorkload.lean` reconstructs workload measurably from a marked packet
+configuration, using an essential supremum of the scheduled completion times
+of already-arrived packets. Translation covariance is proved. For the concrete
+first-level packet records this observable is identified with the actual
+routed FIFO workload, and its finiteness is derived almost surely from the
+source drift, routing densities, and unbounded future arrivals.
+
+`RetainedInitialLayer.lean` retains the first-level marked configurations
+alongside their canonical departure arrays. Their joint law, not a product
+of their separate laws, is constructed from the original source law. Its
+real-time shift preserves that joint law; its departure-array marginal is
+exactly the earlier concrete initial-layer law. The resulting layer retains
+source packet information and has the established probability and rate
+properties. All first-level workloads at time zero are finite almost surely.
+
+`JointStationaryNetwork.lean` retains every earlier workload level while
+extending along the actual butterfly stage sequence. For positive dimension,
+positive rate, and 0 < p < 1 under the strict load condition, `network`
+constructs all service levels on one nested probability space. The checked
+`network_length` identifies the number of retained service levels with the
+dimension. `trajectoryLaw_stationary` proves real-time stationarity of the
+entire joint workload trajectory, including the first source level. Workloads
+are finite almost surely at every fixed observation time (`ae_state_finite`).
+The unused history coordinates are zero. The finite real workload vector has
+a probability law `stationaryLaw`; `snapshot_law` identifies the same joint
+law at every real time. No initial-state parameter enters this law.
+
+The full Walrand convergence theorem is still NOT asserted. The new
+`convergence_of_eventual_coupling` discharges the stationary-law premise using
+this assembled process, but explicitly requires eventual coupling of the
+process being compared. Connecting the earlier finite-start butterfly
+construction to this process still requires a law-correct coupling with the
+right local routing labels and verification of the restricted downstream
+merge representations. Boundary convergence (zero rate and deterministic
+routing) is also unfinished. The existence of the joint stationary process
+is not used as a substitute for those convergence proofs.
+
+## Routing-law-preserving finite-start stability (interior parameters)
+
+`BilateralMergeRestriction.lean` proves that cutting the bilateral chronological
+merge after any real time is exactly the natural-number chronological merge
+of the two cut input streams. The argument retains multiplicities and ties.
+`RoutedQueueRestriction.lean` identifies the corresponding selected routing
+indices, finite initial departure prefix, and real-time workload at each port.
+
+`SourceRoutingFactorization.lean` proves the product-law factorization of the
+actual equilibrium gap/phase sample and the iid Bernoulli marks, for a whole
+first-level source family. `AdaptiveRoutingLaw.lean` proves that measurable
+upstream-dependent shifts preserve the joint history/routing product law,
+including after restriction to a probability-one regularity event.
+`FullMeasurePullback.lean` transports these full-measure sample spaces without
+changing their probability laws. `StationaryCouplingRouting.lean` specializes
+the routing-law statements to the existing stationary extensions.
+
+`StationaryCouplingBase.lean` constructs a common first-level sample carrying
+both the stationary reference and correctly distributed finite-protocol source
+and routing data. `FiniteStationaryCoupling.lean` constructs the finite-start
+FIFO butterfly alongside the actual assembled stationary process. Initial jobs
+are retained as finite output prefixes; local routing marks are shifted using
+upstream-measurable arrival-tail alignments. At each extension the observed
+noise/history law is exactly the previous law times a fresh iid routing family.
+`network_reference` identifies its reference with `JointStationaryNetwork.network`.
+The finite protocol snapshot law is identified with its prescribed noise law,
+not just a marginal on an unspecified comparison space.
+
+`FiniteQueueMeasurability.lean` proves measurability of the finite queue, merge,
+and selected-arrival constructions. `FirstLevelSourceRegularity.lean` derives
+the forward source rates and the regularity needed at the origin.
+`QueueCouplingStep.lean` proves departure-tail coupling and real-time workload
+synchronization against one concrete bilateral routed FIFO queue.
+`FiniteStationaryCouplingProperties.lean` propagates this property through each
+butterfly level, including the joint routing-law and rate invariants.
+`FirstLevelCoupling.lean` closes the concrete source case and proves
+`network_matches`: almost surely, all workload coordinates agree with the
+stationary reference after one finite time.
+
+`ButterflyStability.lean` proves `protocol_continuous_tendstoInDistribution`:
+for d > 0, rate > 0, 0 < p < 1, and rate * max(p,1-p) < 1, the entire workload
+vector under the finite protocol's source/routing product law converges as
+real time tends to infinity to the constructed stationary law. The initial
+configuration is an arbitrary fixed family of finite queues, with finite
+clearance times and finite initial departure prefixes. Empty and finite busy
+unit-work FIFO states are covered by the `InitialQueue` constructors. The limit
+law has no initial-configuration parameter. No supplied stationary-comparison,
+matching-input, coupling, or convergence hypothesis remains in this theorem.
+The analogous theorem along every sequence of times tending to infinity is
+`protocol_tendstoInDistribution`.
+
+This completes the routing-law-preserving comparison and convergence result
+for fixed finite initial configurations and interior parameters. The extension
+to arbitrary distributions on finite initial configurations has not yet been
+formalized. At that checkpoint, convergence for zero arrival rate, deterministic routing p = 0 or
+p = 1, and the zero-dimensional case is also not included in these theorems.
+Thus the full parameter-uniform Walrand statement is not yet claimed. Earlier
+README notes describing the interior comparison as unfinished are superseded
+by this section; the final expected queue-size bound remains unfinished.
+
+RandomFiniteCoupling.protocol_continuous_tendstoInDistribution allows any probability law on finite initial queue configurations, independent of future source and routing randomness. It requires no moment bound and has the same stationary target for every initial law. RandomInitialQueue supplies the measurable configuration encoding. FiniteArrivalPrefix proves measurability, monotonicity, eventual tail equivalence, and rate preservation for inserting finitely many initial departures into an unbounded arrival stream. The boundary convergence results were unfinished at that checkpoint; the section below supersedes that status.
+
+## Walrand stability: all admissible parameters
+
+`WalrandStability.lean` now assembles continuous-time convergence of the joint
+FIFO queue workload vector for every dimension d, nonnegative arrival rate,
+and routing probability p in [0,1], under rate * max(p,1-p) < 1.
+The initial law may be any probability distribution on finite initial queue
+configurations, independent of future arrivals and routing. No moment bound
+or uniform bound on the initial number of packets is required.
+
+The main result is `WalrandStability.continuous_tendstoInDistribution`.
+`WalrandStability.reference` and `WalrandStability.stationaryLaw` have no
+initial-law argument. `invariant_law` proves that this law is stationary, and
+`network_initial_law` verifies that the finite-start protocol has the requested
+initial distribution. The network constructors discharge the coupling and
+stationarity arguments; neither is a hypothesis of the final theorem.
+
+For positive arrival rate and 0 < p < 1, the construction uses the existing
+random finite-state coupling. For p = 0 or p = 1, `BoundaryProtocol.lean`
+constructs deterministic routing along the actual butterfly edges. Initially
+occupied inactive output queues are retained: their finite departure streams
+are merged into the downstream active arrivals. `ae_matches` proves eventual
+exact agreement of the whole workload vector with the stationary comparator.
+`BoundarySnapshot.trajectory_law_stationary` proves stationarity of the joint
+trajectory law, and `BoundaryProtocol.ae_reference_finite` verifies finite
+stationary queue workloads. The endpoint load condition reduces to rate < 1.
+
+For zero arrival rate, `FiniteTraffic.lean` gives finite arrival streams,
+chronological merging, routing by local arrival index, and unit-service FIFO
+recursions on the butterfly. Every finite initial configuration drains after
+finite time on every routing realization. Its convergence theorem allows even
+arbitrary joint laws of finite initial states and routing marks. The uniform
+construction uses independent Bernoulli routing marks. The earlier
+`StationaryBoundaryNetwork.zero_sources_empty` result identifies zero-rate
+Poisson sources with empty external input. The zero-dimensional case has an
+empty workload vector and is handled separately.
+
+This completes the stability milestone for the workload state. It does not
+yet establish the final stationary expected queue-size bound: the PS analysis,
+expectation comparisons, and assembly of that bound remain separate work.
+## Quasi-reversible queues: reusable interface and current proof boundary
+
+The new interface is discipline independent. `QuasiReversibleNode.Queue`
+records a stationary queue process with an abstract state, population
+observable, and Poisson arrival point process. `CertifiedQueue` additionally
+requires the state/past-departure independence property and a Poisson-output
+certificate. `quasi_reversible_at` transports the independence assertions to
+every deterministic time cut. Expected population bounds are separate
+`MeanBound` results. No PS or unit-service hypothesis appears in this interface.
+
+`PoissonDeparture.IsPoisson` specifies the full joint count laws on arbitrary
+finite families of disjoint measurable sets of finite Lebesgue measure. In
+particular it includes independent increments, not only a departure rate or a
+single count marginal. `poisson_departures_of_time_reversal` proves that a
+measure-preserving path reversal exchanging arrivals and reflected departures
+transfers this Poisson process law with the same rate.
+`quasi_reversible_of_time_reversal` proves state/past-output independence from
+causality and the same reversal representation.
+`QuasiReversibleNode.certify_from_reversed_model` permits a different reversed
+state space and discipline; self-reversibility is not required by the interface.
+These are conditional reversal theorems: the reversal representation must still
+be proved for each concrete queue.
+
+`PSResidualState.lean` defines finite residual-work states and a candidate law
+for stable load rho < 1. It proves normalization, geometric population masses,
+finite mean rho/(1-rho), integrability, and invariance of the candidate law under
+residual reflection r -> 1-r. Reflection invariance of a one-time state law is
+not stationarity or reversibility of the queue process.
+
+`SymmetricService.lean` describes normalized service shares whose weights also
+specify arrival insertion positions. Both PS and LCFS with preemptive resume
+have checked instances. Its theorems prove work conservation between events,
+reflection of the deterministic flow and insertion boundary, and equality of
+the arrival and departure boundary-current measures under the candidate law.
+These local identities do not yet establish invariance of the full path law.
+The same geometric equilibrium law for these standard symmetric queues is
+consistent with Denisov and Sapozhnikov, "On the distribution of the number of
+customers in the symmetric M/G/1 queue":
+https://www.math.uni-leipzig.de/~sapozhnikov/DenisovSapozhnikov.pdf
+
+`ServiceDisciplineConversion.lean` generalizes the first-level FIFO conversion
+comparison to any feasible unit-work service traces. A replacement discipline
+can reuse the whole downstream departure/arrival comparison, rather than
+reproving a PS-specific dominance result. This remains separate from the
+stochastic queue-law interface and requires the concrete implementation to
+supply its service traces.
+
+Remaining: construct the actual stationary stochastic PS (or LCFS-PR) process
+and prove that its full path law has the required reversal representation;
+connect that process to the existing feasible service-trace specifications;
+and connect the existing exponential-gap source representation to the new
+joint-count Poisson contract. No concrete positive-rate PS or LCFS-PR
+`CertifiedQueue` instance is currently claimed. The stationary PS butterfly
+analysis and the final expected queue-size bound therefore remain unfinished.
+## LCFS-PR stationary marked-path reversal
+
+The first concrete path-law reversal is now constructed for LCFS-PR, using
+unit-work busy-period interruption trees and two-sided independent busy/idle
+cycles. PS remains a required later implementation to match the original
+paper; LCFS-PR is the first case, not a replacement of that objective.
+
+`LCFSBusyTree.packets_reversal` proves a pathwise identity for every regular
+finite interruption tree, including each job's cumulative service function.
+Reflecting its service-position marks swaps arrivals and departures and
+complements cumulative service under reversal. `event_reversal` gives the
+corresponding entire arrival/departure point-measure identity.
+
+`LCFSOffspring.ae_finite` proves almost-sure termination of the subcritical
+Poisson offspring exploration. `LCFSExplorationMoment.stop_integrable` proves
+integrability of its stopping index via a truncated mean bound of 1/(1-rate).
+`LCFSDecode.tree_count` checks that the decoder uses exactly that many jobs;
+`tree_reflection` checks that decoding commutes with reflection. The measurable
+finite-list and tree constructions are in `FiniteListSpace` and
+`LCFSTreeMeasurable`, including finite job counts and lifetime support bounds.
+
+`LCFSBusyLaw.reverseTrace_preserving` proves invariance of the whole finite
+marked arrival/departure trace law, using an actual product law of Poisson
+offspring counts and independent uniform service-position marks. Its duration
+is positive and integrable at stable load.
+
+`LCFSCycles` concatenates these busy periods with independent exponential
+idle periods. Cycle cuts lie at idle-period midpoints, making cycle-zero
+length invariant under the explicit base reversal. `CycleReversal` proves
+measure preservation of the length-biased, random-phase occupation law,
+including the null phase-boundary issue; no probability-level reversal
+certificate is assumed.
+
+The main assembled result is `LCFSCycles.stationary_reversal_and_output`.
+For 0 < rate < 1 it proves that the constructed law of all marked job
+arrival/departure intervals is a probability law, is stationary under every
+real-time shift, and is preserved by time reversal with arrival/departure
+exchange. `LCFSCycles.poisson_departures` then proves the full independent-
+increment Poisson output assertion from the full Poisson input assertion.
+The caller supplies no stationarity or path-law reversal assumption.
+
+Precise remaining obligations: the new regenerative construction's arrival
+point process has not yet been identified in Lean with the previously
+constructed external Poisson source (or independently verified to satisfy
+`PoissonDeparture.IsPoisson`). The input premise of `poisson_departures`
+therefore remains explicit. The probability law above is on marked job
+intervals; the deterministic cumulative-service reversal is proved separately,
+but a measurable current residual-stack state and its causal independence
+have not yet been connected to the `CertifiedQueue` interface. A complete
+positive-rate LCFS-PR `CertifiedQueue`, its attachment to the butterfly, and
+the PS implementation are consequently not yet claimed. The prior statement
+that *all* concrete stationary path reversal was unfinished is superseded for
+the marked interval law by this section; these further obligations remain.
