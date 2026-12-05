@@ -1,0 +1,12 @@
+module
+import ButterflyQueues.StationarySwitchMeans
+#check ButterflyQueues.StationarySwitchMeans.queue_size_bound_interior
+#print axioms ButterflyQueues.ButterflyAddressTranslation.flip_commute
+#print axioms ButterflyQueues.ButterflyAddressTranslation.reroute_preserving
+#print axioms ButterflyQueues.ButterflyAddressTranslation.path_law
+#print axioms ButterflyQueues.StationarySwitchMeans.test_invariant
+#print axioms ButterflyQueues.StationarySwitchMeans.node_mean_eq
+#print axioms ButterflyQueues.StationarySwitchMeans.node_mean_block
+#print axioms ButterflyQueues.StationarySwitchMeans.node_mean_le_large
+#print axioms ButterflyQueues.StationarySwitchMeans.node_mean_le
+#print axioms ButterflyQueues.StationarySwitchMeans.queue_size_bound_interior

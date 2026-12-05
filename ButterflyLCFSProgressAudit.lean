@@ -1,0 +1,12 @@
+import ButterflyQueues
+#print axioms ButterflyQueues.ButterflyBlockTransport.arrivals_transport
+#print axioms ButterflyQueues.ButterflyBlockTransport.global_departures_transport
+#print axioms ButterflyQueues.ButterflyComponentLaws.input_routing_law
+#print axioms ButterflyQueues.ButterflyComponentLaws.sources_independent
+#print axioms ButterflyQueues.LCFSStationaryPackets.counting_eq
+#print axioms ButterflyQueues.LCFSStationaryPackets.stationary
+#print axioms ButterflyQueues.LCFSStationaryPackets.time_intensity
+#print axioms ButterflyQueues.LCFSStationaryPackets.process
+#print axioms ButterflyQueues.LCFSStationaryPackets.rate_eq
+#print axioms ButterflyQueues.LCFSStationaryPackets.marked_little_law
+#print axioms ButterflyQueues.LCFSQuasiReversibility.certifiedStable

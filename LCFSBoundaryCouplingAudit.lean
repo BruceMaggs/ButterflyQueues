@@ -1,0 +1,15 @@
+module
+import ButterflyQueues.LCFSBoundaryCoupling
+#check ButterflyQueues.LCFSMergedTails.butterfly_reference_merge
+#check ButterflyQueues.LCFSBoundaryCoupling.routing_preserving
+#check ButterflyQueues.LCFSBoundaryCoupling.ae_network_workload
+#print axioms ButterflyQueues.LCFSMergedTails.eventual_merge_agreement
+#print axioms ButterflyQueues.LCFSMergedTails.ae_reference_merge
+#print axioms ButterflyQueues.LCFSMergedTails.butterfly_reference_merge
+#print axioms ButterflyQueues.PoissonFutureRate.average_of_equivalent
+#print axioms ButterflyQueues.PoissonFutureRate.ae_average
+#print axioms ButterflyQueues.LCFSBoundaryCoupling.measurable_finiteInputs
+#print axioms ButterflyQueues.LCFSBoundaryCoupling.measurable_referenceInputs
+#print axioms ButterflyQueues.LCFSBoundaryCoupling.ae_good_components
+#print axioms ButterflyQueues.LCFSBoundaryCoupling.routing_preserving
+#print axioms ButterflyQueues.LCFSBoundaryCoupling.ae_network_workload

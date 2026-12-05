@@ -1,0 +1,14 @@
+import ButterflyQueues
+#check ButterflyQueues.LCFSPalmLaw.palmDuration_eq
+#check ButterflyQueues.LCFSPalmLaw.meanDelay_eq
+#check ButterflyQueues.LCFSPalmLaw.occupation_mean
+#print axioms ButterflyQueues.RenewalPalmOverlap.weights_sum
+#print axioms ButterflyQueues.RenewalPalmOverlap.overlap_rebase
+#print axioms ButterflyQueues.RenewalPalmTransport.sum_integrals
+#print axioms ButterflyQueues.RenewalPalmOccupation.occupation_integral
+#print axioms ButterflyQueues.RenewalPalmOccupation.root_formula
+#print axioms ButterflyQueues.LCFSPalmLaw.unitMarks_eq
+#print axioms ButterflyQueues.LCFSPalmLaw.palmDuration_eq
+#print axioms ButterflyQueues.LCFSPalmLaw.meanDelay_eq
+#print axioms ButterflyQueues.LCFSPalmLaw.occupation_mean
+#print axioms ButterflyQueues.LCFSQuasiReversibility.certifiedStable

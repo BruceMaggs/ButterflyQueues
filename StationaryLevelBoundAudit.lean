@@ -1,0 +1,13 @@
+module
+import ButterflyQueues.StationaryLevelMeans
+#check ButterflyQueues.StationaryBlockMeans.dimension_reduction
+#check ButterflyQueues.StationaryLevelMeans.level_mean_le
+#print axioms ButterflyQueues.OrdinaryBlockPathLaw.routing_preserving
+#print axioms ButterflyQueues.OrdinaryBlockPathLaw.path_law
+#print axioms ButterflyQueues.StationaryBlockMeans.test_integral_eq
+#print axioms ButterflyQueues.StationaryBlockMeans.block_mean_eq
+#print axioms ButterflyQueues.StationaryBlockMeans.dimension_reduction
+#print axioms ButterflyQueues.StationaryLevelMeans.same_dimension_recurrence
+#print axioms ButterflyQueues.StationaryLevelMeans.mean_ne_top
+#print axioms ButterflyQueues.StationaryLevelMeans.mean_succ
+#print axioms ButterflyQueues.StationaryLevelMeans.level_mean_le

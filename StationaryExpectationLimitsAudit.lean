@@ -1,0 +1,14 @@
+module
+import ButterflyQueues.LCFSTailExpectationLimits
+#check ButterflyQueues.NativeFifoHistory.poisson_path_law
+#check ButterflyQueues.PoissonFifoLimits.observation_limit
+#check ButterflyQueues.LCFSTailExpectationLimits.observation_limit
+#print axioms ButterflyQueues.NativeFifoHistory.model_matches
+#print axioms ButterflyQueues.NativeFifoHistory.pack_preserving
+#print axioms ButterflyQueues.NativeFifoHistory.output_eq
+#print axioms ButterflyQueues.NativeFifoHistory.state_eq
+#print axioms ButterflyQueues.NativeFifoHistory.poisson_path_law
+#print axioms ButterflyQueues.PoissonFifoLimits.reference_identDistrib
+#print axioms ButterflyQueues.PoissonFifoLimits.path_identDistrib
+#print axioms ButterflyQueues.PoissonFifoLimits.observation_limit
+#print axioms ButterflyQueues.LCFSTailExpectationLimits.observation_limit

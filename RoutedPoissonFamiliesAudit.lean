@@ -1,0 +1,14 @@
+import ButterflyQueues
+#check ButterflyQueues.DisjointMarkedColours.joint_law
+#check ButterflyQueues.PoissonWindowFamily.counts_independent
+#check ButterflyQueues.RoutedPoissonFamilies.joint_law
+#print axioms ButterflyQueues.DisjointMarkedColours.measurable_counts
+#print axioms ButterflyQueues.DisjointMarkedColours.phase_product
+#print axioms ButterflyQueues.DisjointMarkedColours.joint_law
+#print axioms ButterflyQueues.PoissonWindowFamily.selections_disjoint
+#print axioms ButterflyQueues.PoissonWindowFamily.count_law
+#print axioms ButterflyQueues.PoissonWindowFamily.counts_independent
+#print axioms ButterflyQueues.RoutedPoissonFamilies.joint_law
+#print axioms ButterflyQueues.RoutedPoissonFamilies.rate_eq
+#print axioms ButterflyQueues.LCFSOnPoissonSource.output_preserving
+#print axioms ButterflyQueues.ConcreteLCFSFirstLevel.network_departures_le

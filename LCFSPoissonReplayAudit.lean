@@ -1,0 +1,8 @@
+module
+import ButterflyQueues.LCFSPoissonReplay
+#check ButterflyQueues.LCFSPoissonReplay.ae_state_agreement
+#check ButterflyQueues.LCFSPoissonReplay.ae_departure_agreement
+#print axioms ButterflyQueues.LCFSPoissonReplay.ae_regular
+#print axioms ButterflyQueues.LCFSPoissonReplay.output_uncenter
+#print axioms ButterflyQueues.LCFSPoissonReplay.ae_state_agreement
+#print axioms ButterflyQueues.LCFSPoissonReplay.ae_departure_agreement

@@ -1,0 +1,17 @@
+import ButterflyQueues
+#check ButterflyQueues.LCFSStableSource.population_mean
+#check ButterflyQueues.LCFSRoutedSwitch.population_mean
+#check ButterflyQueues.LCFSRoutedLayer.output_joint_law
+#print axioms ButterflyQueues.LCFSStableSource.preserving
+#print axioms ButterflyQueues.LCFSStableSource.arrivals_eq
+#print axioms ButterflyQueues.LCFSStableSource.output_preserving
+#print axioms ButterflyQueues.LCFSStableSource.population_mean
+#print axioms ButterflyQueues.LCFSRoutedSwitch.same_inputs
+#print axioms ButterflyQueues.LCFSRoutedSwitch.port_load
+#print axioms ButterflyQueues.LCFSRoutedSwitch.output_joint_law
+#print axioms ButterflyQueues.LCFSRoutedSwitch.port_population_mean
+#print axioms ButterflyQueues.LCFSRoutedSwitch.population_mean
+#print axioms ButterflyQueues.LCFSRoutedLayer.output_joint_law
+#print axioms ButterflyQueues.LCFSRoutedLayer.population_mean
+#print axioms ButterflyQueues.RoutedPoissonSourceLaw.joint_law
+#print axioms ButterflyQueues.ConcreteLCFSFirstLevel.network_departures_le

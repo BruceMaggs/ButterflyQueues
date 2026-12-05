@@ -1,0 +1,11 @@
+module
+import ButterflyQueues.LCFSEmptyDepartures
+#check ButterflyQueues.LCFSEmptyDepartures.recorded_replay
+#check ButterflyQueues.LCFSEmptyDepartures.eventually_departures
+#check ButterflyQueues.LCFSEmptyDepartures.eventually_recorded
+#print axioms ButterflyQueues.LCFSEmptyDepartures.full_eq_source
+#print axioms ButterflyQueues.LCFSEmptyDepartures.replay_eq_nat
+#print axioms ButterflyQueues.LCFSEmptyDepartures.recorded_replay
+#print axioms ButterflyQueues.LCFSEmptyDepartures.restrict_after_empty
+#print axioms ButterflyQueues.LCFSEmptyDepartures.eventually_departures
+#print axioms ButterflyQueues.LCFSEmptyDepartures.eventually_recorded

@@ -1,0 +1,22 @@
+module
+import ButterflyQueues.LCFSReplayTails
+#check ButterflyQueues.LCFSEmptyExtension.fifo_le_shifted_departure
+#check ButterflyQueues.LCFSOrderedOutput.points_eq
+#check ButterflyQueues.LCFSReplayTails.eventually_equivalent
+#print axioms ButterflyQueues.LCFSEmptyExtension.stable
+#print axioms ButterflyQueues.LCFSEmptyExtension.empty
+#print axioms ButterflyQueues.LCFSEmptyExtension.sourceSample_eq
+#print axioms ButterflyQueues.LCFSEmptyExtension.fifo_le_departure
+#print axioms ButterflyQueues.LCFSEmptyExtension.output_queue
+#print axioms ButterflyQueues.LCFSEmptyExtension.fifo_le_shifted_departure
+#print axioms ButterflyQueues.OrderedNatPoints.eq_of_points_eq
+#print axioms ButterflyQueues.OrderedNatPoints.equivalent_of_future_eq
+#print axioms ButterflyQueues.LCFSOrderedOutput.time_future
+#print axioms ButterflyQueues.LCFSOrderedOutput.time_le_cut
+#print axioms ButterflyQueues.LCFSOrderedOutput.recorded_nat_cut
+#print axioms ButterflyQueues.LCFSOrderedOutput.points_eq
+#print axioms ButterflyQueues.LCFSOrderedOutput.measurable_time
+#print axioms ButterflyQueues.LCFSReplayTails.points_eq
+#print axioms ButterflyQueues.LCFSReplayTails.measurable_stream
+#print axioms ButterflyQueues.LCFSReplayTails.equivalent_at_empty
+#print axioms ButterflyQueues.LCFSReplayTails.eventually_equivalent

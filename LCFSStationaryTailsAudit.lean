@@ -1,0 +1,18 @@
+module
+import ButterflyQueues.LCFSStationaryTails
+import ButterflyQueues.NatMergePoints
+#check ButterflyQueues.LCFSStationaryTails.eventual_measure_agreement
+#check ButterflyQueues.LCFSStationaryTails.ae_reference_tail
+#check ButterflyQueues.NatMergePoints.points_eq
+#print axioms ButterflyQueues.LCFSStationaryTails.measurable_replay
+#print axioms ButterflyQueues.LCFSStationaryTails.output_shift
+#print axioms ButterflyQueues.LCFSStationaryTails.replay_points
+#print axioms ButterflyQueues.LCFSStationaryTails.replay_future
+#print axioms ButterflyQueues.LCFSStationaryTails.shift_agreement
+#print axioms ButterflyQueues.LCFSStationaryTails.eventual_measure_agreement
+#print axioms ButterflyQueues.LCFSStationaryTails.ae_reference_tail
+#print axioms ButterflyQueues.NatMergePoints.count_at_cut
+#print axioms ButterflyQueues.NatMergePoints.merge_cut
+#print axioms ButterflyQueues.NatMergePoints.counts_eq
+#print axioms ButterflyQueues.NatMergePoints.future
+#print axioms ButterflyQueues.NatMergePoints.points_eq

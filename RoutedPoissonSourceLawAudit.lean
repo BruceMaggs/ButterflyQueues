@@ -1,0 +1,19 @@
+import ButterflyQueues
+#check ButterflyQueues.GridCountRefinement.source_law_eq
+#check ButterflyQueues.RoutedPoissonSourceLaw.joint_law
+#check ButterflyQueues.RoutedPoissonSourceLaw.input_preserving
+#print axioms ButterflyQueues.PoissonPointLawRecovery.recover_encode
+#print axioms ButterflyQueues.PoissonPointLawRecovery.source_valid
+#print axioms ButterflyQueues.PoissonPointLawRecovery.family_source_law_eq
+#print axioms ButterflyQueues.GridCountRefinement.projection_refinement
+#print axioms ButterflyQueues.GridCountRefinement.code_law_eq
+#print axioms ButterflyQueues.GridCountRefinement.source_law_eq
+#print axioms ButterflyQueues.RoutedPoissonMeasureCounts.splitInput_le_source
+#print axioms ButterflyQueues.RoutedPoissonMeasureCounts.ae_counts_ne_top
+#print axioms ButterflyQueues.RoutedPoissonMeasureCounts.joint_law
+#print axioms ButterflyQueues.PoissonSourceFamilyCounts.joint_law
+#print axioms ButterflyQueues.RoutedPoissonSourceLaw.joint_law
+#print axioms ButterflyQueues.RoutedPoissonSourceLaw.input_preserving
+#print axioms ButterflyQueues.RoutedPoissonSourceLaw.independent_ports
+#print axioms ButterflyQueues.RoutedPoissonSourceLaw.poisson_input
+#print axioms ButterflyQueues.LCFSOnPoissonSource.output_preserving

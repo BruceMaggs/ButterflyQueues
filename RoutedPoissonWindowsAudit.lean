@@ -1,0 +1,16 @@
+import ButterflyQueues
+#check ButterflyQueues.FiniteArrivalSelection.window_count_law
+#check ButterflyQueues.RoutedPoissonWindows.joint_window_law
+#check ButterflyQueues.DisjointMarkedBlocks.generating_functional
+#print axioms ButterflyQueues.FiniteArrivalSelection.measurableSet_finite
+#print axioms ButterflyQueues.FiniteArrivalSelection.measurable_select
+#print axioms ButterflyQueues.FiniteArrivalSelection.window_card
+#print axioms ButterflyQueues.FiniteArrivalSelection.ae_window_finite
+#print axioms ButterflyQueues.FiniteArrivalSelection.window_count_law
+#print axioms ButterflyQueues.RoutedPoissonWindows.splitInput_eq
+#print axioms ButterflyQueues.RoutedPoissonWindows.split_count
+#print axioms ButterflyQueues.RoutedPoissonWindows.joint_window_law
+#print axioms ButterflyQueues.DisjointMarkedBlocks.fixed_integral
+#print axioms ButterflyQueues.DisjointMarkedBlocks.generating_functional
+#print axioms ButterflyQueues.LCFSOnPoissonSource.output_preserving
+#print axioms ButterflyQueues.ConcreteLCFSFirstLevel.network_departures_le

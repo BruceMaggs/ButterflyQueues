@@ -1,0 +1,12 @@
+module
+import ButterflyQueues.PoissonFutureStream
+#check ButterflyQueues.LCFSPoissonTails.ae_fifo_comparison
+#check ButterflyQueues.PoissonFutureStream.ae_equivalent_of_future_eq
+#print axioms ButterflyQueues.LCFSPoissonTails.ae_future
+#print axioms ButterflyQueues.LCFSPoissonTails.ae_equivalent
+#print axioms ButterflyQueues.LCFSPoissonTails.ae_fifo_comparison
+#print axioms ButterflyQueues.PoissonFutureStream.measurable_stream
+#print axioms ButterflyQueues.PoissonFutureStream.pair_restrict
+#print axioms ButterflyQueues.PoissonFutureStream.ae_represents
+#print axioms ButterflyQueues.PoissonFutureStream.ae_future
+#print axioms ButterflyQueues.PoissonFutureStream.ae_equivalent_of_future_eq

@@ -1,0 +1,13 @@
+module
+import ButterflyQueues.LCFSBoundaryStateLaw
+#check ButterflyQueues.AdaptiveQueueStateLaw.trajectory_law
+#check ButterflyQueues.LCFSBoundaryStateLaw.poisson_right_path_law
+#check ButterflyQueues.LCFSBoundaryStateLaw.eventual_path_agreement
+#print axioms ButterflyQueues.AdaptiveQueueStateLaw.state_transform
+#print axioms ButterflyQueues.AdaptiveQueueStateLaw.state_law
+#print axioms ButterflyQueues.AdaptiveQueueStateLaw.state_fromArray
+#print axioms ButterflyQueues.AdaptiveQueueStateLaw.measurable_trajectory_left
+#print axioms ButterflyQueues.AdaptiveQueueStateLaw.trajectory_law
+#print axioms ButterflyQueues.LCFSBoundaryStateLaw.right_path_law
+#print axioms ButterflyQueues.LCFSBoundaryStateLaw.poisson_right_path_law
+#print axioms ButterflyQueues.LCFSBoundaryStateLaw.eventual_path_agreement

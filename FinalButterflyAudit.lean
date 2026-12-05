@@ -1,0 +1,17 @@
+import ButterflyQueues
+#print axioms ButterflyQueues.CanonicalFifoButterfly.queue_size_bound
+#print axioms ButterflyQueues.CanonicalFifoButterfly.real_queue_size_bound
+#print axioms ButterflyQueues.CanonicalFifoButterfly.integrable_population
+#print axioms ButterflyQueues.JourneyPalmMean.durationLaw_probability
+#print axioms ButterflyQueues.JourneyPalmMean.weighted_mean_eq_stationary_prefix
+#print axioms ButterflyQueues.JourneyPalmMean.physical_little_law
+#print axioms ButterflyQueues.JourneyPalmMean.expected_delay_recurrence_lcfs
+#print axioms ButterflyQueues.JourneyPalmMean.expected_delay_difference
+#print axioms ButterflyQueues.JourneyPalmMean.first_meanDelay_le_lcfs
+#print axioms ButterflyQueues.JourneyPalmMean.meanDelay_ne_top
+#print axioms ButterflyQueues.JourneyPopulation.rootPopulation_eq_prefix
+#print axioms ButterflyQueues.NativeLocalMarginals.journey_local_measure
+#print axioms ButterflyQueues.NativeJourneyMarginals.journey_output_measure
+#print axioms ButterflyQueues.NativeRateCalibration.calibrated_little_law
+#print axioms ButterflyQueues.CanonicalFifoButterfly.expected_boundary
+#print axioms ButterflyQueues.CanonicalFifoButterfly.expected_zero

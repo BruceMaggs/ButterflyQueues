@@ -1,0 +1,12 @@
+import ButterflyQueues
+#check ButterflyQueues.LCFSPopulationMean.meanBoundStable
+#print axioms ButterflyQueues.LCFSPopulationCut.pending_departure_gt_cut
+#print axioms ButterflyQueues.LCFSPopulationCut.current_length_prefix
+#print axioms ButterflyQueues.LCFSPhysicalPopulation.population_at_empty_root
+#print axioms ButterflyQueues.LCFSPhysicalPopulation.packetSum_rebase
+#print axioms ButterflyQueues.LCFSPhysicalPopulation.population_at_bracket
+#print axioms ButterflyQueues.LCFSPopulationMean.population_ae
+#print axioms ButterflyQueues.LCFSPopulationMean.joint_population_integrable
+#print axioms ButterflyQueues.LCFSPopulationMean.joint_population_mean
+#print axioms ButterflyQueues.LCFSPopulationMean.meanBoundStable
+#print axioms ButterflyQueues.LCFSQuasiReversibility.certifiedStable

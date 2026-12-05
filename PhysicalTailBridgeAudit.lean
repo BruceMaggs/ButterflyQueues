@@ -1,0 +1,21 @@
+module
+import ButterflyQueues.RealFifoBlockTransport
+import ButterflyQueues.LCFSPhysicalTailLimits
+import ButterflyQueues.FifoPopulationMeasurability
+import ButterflyQueues.FirstLevelSourceLaw
+#check ButterflyQueues.RealFifoBlockTransport.global_queue_population
+#check ButterflyQueues.LCFSPhysicalTailLimits.prefix_limit
+#check ButterflyQueues.FirstLevelSourceLaw.ae_first_inputs
+#print axioms ButterflyQueues.RealFifoBlockTransport.arrivals_transport
+#print axioms ButterflyQueues.RealFifoBlockTransport.block_eq_suffix
+#print axioms ButterflyQueues.RealFifoBlockTransport.global_queue_population
+#print axioms ButterflyQueues.OrdinaryLeftPath.trajectory_eq
+#print axioms ButterflyQueues.LCFSPhysicalTailLimits.ae_inputs_regular
+#print axioms ButterflyQueues.LCFSPhysicalTailLimits.prefix_limit
+#print axioms ButterflyQueues.FifoPopulationMeasurability.queue
+#print axioms ButterflyQueues.FifoPopulationMeasurability.prefix_population
+#print axioms ButterflyQueues.FirstLevelSourceLaw.sourceTail_preserving
+#print axioms ButterflyQueues.FirstLevelSourceLaw.positiveRouting_preserving
+#print axioms ButterflyQueues.FirstLevelSourceLaw.ordinary_preserving
+#print axioms ButterflyQueues.FirstLevelSourceLaw.component_preserving
+#print axioms ButterflyQueues.FirstLevelSourceLaw.ae_first_inputs

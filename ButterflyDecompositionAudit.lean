@@ -1,0 +1,13 @@
+import ButterflyQueues
+#check ButterflyQueues.ButterflyDecomposition.decomposition
+#check ButterflyQueues.ButterflyDecomposition.component_card
+#check ButterflyQueues.ButterflyDecomposition.afterFirstDecomposition
+#print axioms ButterflyQueues.ButterflyDecomposition.addressEquiv
+#print axioms ButterflyQueues.ButterflyDecomposition.split_next
+#print axioms ButterflyQueues.ButterflyDecomposition.decomposition
+#print axioms ButterflyQueues.ButterflyDecomposition.component_card
+#print axioms ButterflyQueues.ButterflyDecomposition.edge_stays_in_component
+#print axioms ButterflyQueues.ButterflyDecomposition.no_edges_between_components
+#print axioms ButterflyQueues.ButterflyDecomposition.afterFirstDecomposition
+#print axioms ButterflyQueues.ButterflyDecomposition.after_first_has_two_components
+#print axioms ButterflyQueues.LCFSQuasiReversibility.certifiedStable

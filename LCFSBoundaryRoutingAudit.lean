@@ -1,0 +1,20 @@
+module
+import ButterflyQueues.LCFSBoundaryRouting
+#check ButterflyQueues.FlatNetworkRouting.right_full_inputs_law
+#check ButterflyQueues.LCFSBoundaryRouting.reference_routing_preserving
+#check ButterflyQueues.LCFSBoundaryRouting.right_inputs_law
+#print axioms ButterflyQueues.NestedRoutingLaw.transform_preserving
+#print axioms ButterflyQueues.AdaptiveNetworkRouting.history_preserving
+#print axioms ButterflyQueues.AdaptiveNetworkRouting.right_inputs_eq
+#print axioms ButterflyQueues.AdaptiveNetworkRouting.right_inputs_law
+#print axioms ButterflyQueues.NestedRoutingCoordinates.flatten_preserving
+#print axioms ButterflyQueues.NestedRoutingCoordinates.flatTransform_preserving
+#print axioms ButterflyQueues.FlatNetworkRouting.flatTransform_source
+#print axioms ButterflyQueues.FlatNetworkRouting.inputs_fromArray
+#print axioms ButterflyQueues.FlatNetworkRouting.routing_preserving
+#print axioms ButterflyQueues.FlatNetworkRouting.right_full_inputs_eq
+#print axioms ButterflyQueues.FlatNetworkRouting.right_full_inputs_law
+#print axioms ButterflyQueues.LCFSBoundaryRouting.routing_preserving
+#print axioms ButterflyQueues.LCFSBoundaryRouting.reference_preserving
+#print axioms ButterflyQueues.LCFSBoundaryRouting.reference_routing_preserving
+#print axioms ButterflyQueues.LCFSBoundaryRouting.right_inputs_law

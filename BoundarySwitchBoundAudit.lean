@@ -1,0 +1,14 @@
+module
+import ButterflyQueues.BoundarySwitchMean
+#check ButterflyQueues.BoundarySwitchMean.queue_size_bound
+#print axioms ButterflyQueues.PoissonFifoPopulationComparison.ae_population_le
+#print axioms ButterflyQueues.BoundaryPoissonInput.external_preserving
+#print axioms ButterflyQueues.BoundaryBoundedExpectations.observation_limit
+#print axioms ButterflyQueues.BoundaryFirstMean.input_integral
+#print axioms ButterflyQueues.BoundaryFirstMean.clipped_limit
+#print axioms ButterflyQueues.BoundaryFirstMean.mean_bound
+#print axioms ButterflyQueues.BoundaryWorkloadDominance.queues_le_first
+#print axioms ButterflyQueues.BoundaryWorkloadDominance.ae_reference_le_first
+#print axioms ButterflyQueues.BoundarySwitchMean.first_time_integral
+#print axioms ButterflyQueues.BoundarySwitchMean.mean_bound
+#print axioms ButterflyQueues.BoundarySwitchMean.queue_size_bound

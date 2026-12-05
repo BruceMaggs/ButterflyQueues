@@ -1,0 +1,19 @@
+import ButterflyQueues
+#check ButterflyQueues.LCFSQuasiReversibility.certified
+#check ButterflyQueues.LCFSQuasiReversibility.certifiedStable
+#check ButterflyQueues.LCFSQuasiReversibility.quasi_reversible_at
+#check ButterflyQueues.LCFSQuasiReversibility.stable_quasi_reversible_at
+#print axioms ButterflyQueues.LCFSStationaryIdentification.source_path_reversal
+#print axioms ButterflyQueues.ExponentialSourceReversal.lcfs_departure_source_law
+#print axioms ButterflyQueues.SourcePoissonProcess.isPoisson
+#print axioms ButterflyQueues.LCFSFutureInput.joint_future_input
+#print axioms ButterflyQueues.LCFSStationaryReconstruction.sampling_reconstruction
+#print axioms ButterflyQueues.LCFSStationaryReconstruction.joint_reconstruction
+#print axioms ButterflyQueues.EventualIndependence.of_eventually_equal
+#print axioms ButterflyQueues.LCFSQuasiReversibility.past_output
+#print axioms ButterflyQueues.LCFSQuasiReversibility.certified
+#print axioms ButterflyQueues.LCFSQuasiReversibility.certifiedZero
+#print axioms ButterflyQueues.LCFSQuasiReversibility.certifiedStable
+#print axioms ButterflyQueues.LCFSQuasiReversibility.quasi_reversible_at
+#print axioms ButterflyQueues.LCFSQuasiReversibility.stable_quasi_reversible_at
+#print axioms ButterflyQueues.LCFSQuasiReversibility.poisson_departures

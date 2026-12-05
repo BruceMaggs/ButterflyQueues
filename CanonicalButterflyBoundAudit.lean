@@ -1,0 +1,10 @@
+module
+import ButterflyQueues.CanonicalFifoButterfly
+#check ButterflyQueues.CanonicalFifoButterfly.queue_size_bound
+#check ButterflyQueues.CanonicalFifoButterfly.canonical
+#print axioms ButterflyQueues.CanonicalFifoButterfly.expected_interior
+#print axioms ButterflyQueues.CanonicalFifoButterfly.expected_boundary
+#print axioms ButterflyQueues.CanonicalFifoButterfly.expected_zero
+#print axioms ButterflyQueues.CanonicalFifoButterfly.queue_size_bound
+#print axioms ButterflyQueues.StationarySwitchMeans.queue_size_bound_interior
+#print axioms ButterflyQueues.BoundarySwitchMean.queue_size_bound

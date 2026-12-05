@@ -1,0 +1,20 @@
+module
+import ButterflyQueues.LCFSFirstPrefixConversion
+import ButterflyQueues.FifoPopulationPath
+import ButterflyQueues.FifoStationaryExpectations
+import ButterflyQueues.NativePoissonFuture
+#check ButterflyQueues.LCFSFirstPrefixConversion.ae_butterfly_conversion
+#check ButterflyQueues.PopulationPathLaw.poisson_count_path_law
+#check ButterflyQueues.FifoStationaryExpectations.network_observation
+#print axioms ButterflyQueues.LCFSFirstPrefixConversion.ae_butterfly_conversion
+#print axioms ButterflyQueues.PopulationPathLaw.measurable_right
+#print axioms ButterflyQueues.PopulationPathLaw.poisson_count_path_law
+#print axioms ButterflyQueues.PopulationPathLaw.eventual_count_path_agreement
+#print axioms ButterflyQueues.FifoPopulationPath.prefix_eq_observation
+#print axioms ButterflyQueues.BoundedCouplingExpectations.integral_tendsto
+#print axioms ButterflyQueues.BoundedCouplingExpectations.observation_tendsto
+#print axioms ButterflyQueues.FifoStationaryExpectations.network_observation
+#print axioms ButterflyQueues.NativePoissonFuture.ae_phase_strict
+#print axioms ButterflyQueues.NativePoissonFuture.ae_future_eq
+#print axioms ButterflyQueues.NativePoissonFuture.future_preserving
+#print axioms ButterflyQueues.NativePoissonFuture.external_preserving

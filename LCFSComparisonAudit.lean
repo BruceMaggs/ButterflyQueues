@@ -1,0 +1,18 @@
+import ButterflyQueues
+#check ButterflyQueues.LCFSPopulationMean.meanBoundStable
+#check ButterflyQueues.FifoLCFSPopulation.sampling_mean_bound
+#check ButterflyQueues.ConcreteLCFSFirstLevel.network_departures_le
+#print axioms ButterflyQueues.FifoLCFSPopulation.population_le_lcfs
+#print axioms ButterflyQueues.FifoLCFSPopulation.sampling_mean_bound
+#print axioms ButterflyQueues.LCFSCompletionComparison.completed_count_le
+#print axioms ButterflyQueues.LCFSCompletionComparison.fifo_rank_le_cut
+#print axioms ButterflyQueues.LCFSDepartureRanks.exists_completed_prefix
+#print axioms ButterflyQueues.LCFSDepartureRanks.departure_ne_top
+#print axioms ButterflyQueues.LCFSDepartureRanks.fifo_le_departure
+#print axioms ButterflyQueues.LCFSDepartureRanks.departure_monotone
+#print axioms ButterflyQueues.LCFSDepartureRanks.fifo_le_shifted_departure
+#print axioms ButterflyQueues.ConcreteLCFSFirstLevel.fifo_le
+#print axioms ButterflyQueues.ConcreteLCFSFirstLevel.network_departures_le
+#print axioms ButterflyQueues.ConcreteLCFSFirstLevel.cut_population_le
+#print axioms ButterflyQueues.LCFSPopulationMean.meanBoundStable
+#print axioms ButterflyQueues.LCFSQuasiReversibility.certifiedStable

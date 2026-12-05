@@ -30,6 +30,14 @@ def flipBit {dimension : ℕ} (stage : Fin dimension)
     (address : Address dimension) : Address dimension :=
   fun bit => if bit = stage then !address bit else address bit
 
+
+@[simp] theorem flipBit_apply_self {dimension : ℕ} (stage : Fin dimension) (address : Address dimension) :
+    flipBit stage address stage = !(address stage) := by
+  simp [flipBit]
+
+@[simp] theorem flipBit_apply_of_ne {dimension : ℕ} (stage bit : Fin dimension) (address : Address dimension)
+    (h : bit ≠ stage) : flipBit stage address bit = address bit := by
+  simp [flipBit, h]
 /-- The switch reached by an output port at the given stage. -/
 def nextAddress {dimension : ℕ} (stage : Fin dimension)
     (address : Address dimension) (port : Bool) : Address dimension :=

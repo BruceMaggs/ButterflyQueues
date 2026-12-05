@@ -1,0 +1,22 @@
+module
+import ButterflyQueues.FifoPrefixAccounting
+import ButterflyQueues.LCFSFinitePopulation
+#check ButterflyQueues.FifoPopulationAccounting.population_eq_ceil
+#check ButterflyQueues.FifoPrefixAccounting.prefix_conversion
+#check ButterflyQueues.LCFSFinitePopulation.ae_eventual_population
+#print axioms ButterflyQueues.PacketCountAccounting.conservation
+#print axioms ButterflyQueues.PacketCountAccounting.population_le_of_departure_counts
+#print axioms ButterflyQueues.PacketCountAccounting.counts_antitone
+#print axioms ButterflyQueues.FifoPopulationAccounting.prefix_count
+#print axioms ButterflyQueues.FifoPopulationAccounting.workload_at_cut
+#print axioms ButterflyQueues.FifoPopulationAccounting.population_eq_ceil
+#print axioms ButterflyQueues.FifoPopulationAccounting.conservation
+#print axioms ButterflyQueues.NatRoutingPoints.points_eq
+#print axioms ButterflyQueues.FifoLayerAccounting.wiring_conservation
+#print axioms ButterflyQueues.FifoLayerAccounting.conservation
+#print axioms ButterflyQueues.FifoPrefixAccounting.conservation
+#print axioms ButterflyQueues.FifoPrefixAccounting.arrivals_mono
+#print axioms ButterflyQueues.FifoPrefixAccounting.prefix_conversion
+#print axioms ButterflyQueues.LCFSFinitePopulation.conservation
+#print axioms ButterflyQueues.LCFSFinitePopulation.ae_eventual_population
+#print axioms ButterflyQueues.LCFSFinitePopulation.ae_fifo_comparison

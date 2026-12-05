@@ -1,0 +1,11 @@
+module
+import ButterflyQueues.StationaryPrefixRecurrence
+#check ButterflyQueues.GlobalPopulationObservations.stationary_clipped_le
+#check ButterflyQueues.StationaryPrefixRecurrence.recurrence
+#print axioms ButterflyQueues.GlobalPopulationObservations.ae_clip_comparison
+#print axioms ButterflyQueues.GlobalPopulationObservations.integral_comparison
+#print axioms ButterflyQueues.GlobalPopulationObservations.y_limit
+#print axioms ButterflyQueues.GlobalPopulationObservations.stationary_clipped_le
+#print axioms ButterflyQueues.StationaryPrefixRecurrence.measurable_occupation
+#print axioms ButterflyQueues.StationaryPrefixRecurrence.nodeBound_eq_paper
+#print axioms ButterflyQueues.StationaryPrefixRecurrence.recurrence

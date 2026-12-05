@@ -1,0 +1,24 @@
+module
+import ButterflyQueues.ClippedComparison
+import ButterflyQueues.LCFSFirstExpectation
+import ButterflyQueues.RoutedPositivePoints
+#check ButterflyQueues.ClippedPopulation.mean_eq_iSup_clip
+#check ButterflyQueues.ClippedComparison.mean_le_add
+#check ButterflyQueues.LCFSFirstExpectation.first_limit
+#check ButterflyQueues.RoutedPositivePoints.ae_selected_eq_decoded
+#print axioms ButterflyQueues.ClippedPopulation.clip_add
+#print axioms ButterflyQueues.ClippedPopulation.mean_eq_iSup_clip
+#print axioms ButterflyQueues.ClippedPopulation.ordinary_limit
+#print axioms ButterflyQueues.ClippedComparison.mean_le_add
+#print axioms ButterflyQueues.LCFSFiniteExpectation.count_identDistrib
+#print axioms ButterflyQueues.LCFSFiniteExpectation.clip_limit
+#print axioms ButterflyQueues.LCFSFiniteExpectation.clip_mean_bound
+#print axioms ButterflyQueues.LCFSFiniteExpectation.clip_limit_on_input
+#print axioms ButterflyQueues.LCFSFirstExpectation.input_preserving
+#print axioms ButterflyQueues.LCFSFirstExpectation.first_limit
+#print axioms ButterflyQueues.LCFSFirstExpectation.first_mean_bound
+#print axioms ButterflyQueues.NatSelectedPoints.points
+#print axioms ButterflyQueues.RoutedPositivePoints.selected_points
+#print axioms ButterflyQueues.RoutedPositivePoints.ae_poisson_full
+#print axioms ButterflyQueues.RoutedPositivePoints.selected_eq_decoded
+#print axioms ButterflyQueues.RoutedPositivePoints.ae_selected_eq_decoded

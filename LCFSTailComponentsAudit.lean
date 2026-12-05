@@ -1,0 +1,17 @@
+module
+import ButterflyQueues.LCFSTailComponents
+#check ButterflyQueues.PoissonMergeFamily.joint_law
+#check ButterflyQueues.ButterflyPoissonMerges.arrivals_joint_law
+#check ButterflyQueues.LCFSTailComponents.sources_preserving
+#print axioms ButterflyQueues.GroupedPoissonCounts.joint_law
+#print axioms ButterflyQueues.PoissonMergeFamily.joint_law
+#print axioms ButterflyQueues.ButterflyPoissonMerges.reference_joint_law
+#print axioms ButterflyQueues.ButterflyPoissonMerges.arrivals_joint_law
+#print axioms ButterflyQueues.LCFSTailBoundary.decodeFamily_preserving
+#print axioms ButterflyQueues.LCFSTailBoundary.packFamily_preserving
+#print axioms ButterflyQueues.LCFSTailBoundary.same_arrivals
+#print axioms ButterflyQueues.LCFSTailBoundary.sources_preserving
+#print axioms ButterflyQueues.LCFSTailComponents.sources_preserving
+#print axioms ButterflyQueues.LCFSTailComponents.sources_independent
+#print axioms ButterflyQueues.LCFSTailComponents.same_arrivals
+#print axioms ButterflyQueues.LCFSRoutedLayer.population_mean

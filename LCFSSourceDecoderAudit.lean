@@ -1,0 +1,18 @@
+import ButterflyQueues
+#check ButterflyQueues.PoissonSourceDecoder.decode_preserving
+#check ButterflyQueues.LCFSOnPoissonSource.same_input
+#check ButterflyQueues.LCFSOnPoissonSource.output_preserving
+#print axioms ButterflyQueues.OrderedPointRecovery.indexed_eq
+#print axioms ButterflyQueues.OrderedPointRecovery.gaps_phase_eq
+#print axioms ButterflyQueues.OrderedPointRecovery.eq_of_locallyFinite_encode_eq
+#print axioms ButterflyQueues.PoissonSourceDecoder.embedding
+#print axioms ButterflyQueues.PoissonSourceDecoder.ae_good
+#print axioms ButterflyQueues.PoissonSourceDecoder.decode_preserving
+#print axioms ButterflyQueues.PoissonSourceDecoder.state_decode_ae
+#print axioms ButterflyQueues.LCFSOnPoissonSource.preserving
+#print axioms ButterflyQueues.LCFSOnPoissonSource.arrivals_eq
+#print axioms ButterflyQueues.LCFSOnPoissonSource.output_preserving
+#print axioms ButterflyQueues.LCFSOnPoissonSource.population_mean
+#print axioms ButterflyQueues.LCFSOnPoissonSource.same_input
+#print axioms ButterflyQueues.LCFSOnPoissonSource.independent_outputs
+#print axioms ButterflyQueues.ConcreteLCFSFirstLevel.network_departures_le

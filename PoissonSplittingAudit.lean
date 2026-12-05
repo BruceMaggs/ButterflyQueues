@@ -1,0 +1,18 @@
+import ButterflyQueues
+#check ButterflyQueues.PoissonColourCounts.joint_law
+#check ButterflyQueues.PoissonColourCounts.routing_rate
+#check ButterflyQueues.RandomMarkedCount.counts_joint_law
+#print axioms ButterflyQueues.PoissonCloudComplex.fixed_product_integral
+#print axioms ButterflyQueues.PoissonCloudComplex.poisson_power_integral
+#print axioms ButterflyQueues.PoissonCloudComplex.generating_functional
+#print axioms ButterflyQueues.PoissonColourCounts.count_charFun
+#print axioms ButterflyQueues.PoissonColourCounts.count_charFun_factor
+#print axioms ButterflyQueues.PoissonColourCounts.joint_law
+#print axioms ButterflyQueues.PoissonColourCounts.count_law
+#print axioms ButterflyQueues.PoissonColourCounts.counts_independent
+#print axioms ButterflyQueues.PoissonColourCounts.routing_rate
+#print axioms ButterflyQueues.PoissonColourCounts.routing_counts_independent
+#print axioms ButterflyQueues.RandomMarkedCount.fixed_integral
+#print axioms ButterflyQueues.RandomMarkedCount.generating_functional
+#print axioms ButterflyQueues.RandomMarkedCount.counts_joint_law
+#print axioms ButterflyQueues.LCFSOnPoissonSource.output_preserving

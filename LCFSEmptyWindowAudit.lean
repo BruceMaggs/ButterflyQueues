@@ -1,0 +1,15 @@
+module
+import ButterflyQueues.LCFSEmptyWindow
+import ButterflyQueues.LCFSTailFIFO
+#check ButterflyQueues.LCFSEmptyWindow.eventually_future_stacks
+#check ButterflyQueues.LCFSEmptyWindow.eventually_current
+#check ButterflyQueues.LCFSTailFIFO.ae_construction_and_arrivals
+#print axioms ButterflyQueues.LCFSEmptyWindow.run_workload_le
+#print axioms ButterflyQueues.LCFSEmptyWindow.run_at_empty
+#print axioms ButterflyQueues.LCFSEmptyWindow.run_after_empty
+#print axioms ButterflyQueues.LCFSEmptyWindow.eventually_stack
+#print axioms ButterflyQueues.LCFSEmptyWindow.eventually_future_stacks
+#print axioms ButterflyQueues.LCFSEmptyWindow.eventually_current
+#print axioms ButterflyQueues.LCFSTailFIFO.input_preserving
+#print axioms ButterflyQueues.LCFSTailFIFO.ae_construction
+#print axioms ButterflyQueues.LCFSTailFIFO.ae_construction_and_arrivals
