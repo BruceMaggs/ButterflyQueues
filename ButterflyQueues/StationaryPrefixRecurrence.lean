@@ -1,5 +1,5 @@
 module
-public import ButterflyQueues.GlobalPopulationObservations
+public import ButterflyQueues.PSGlobalPopulationObservations
 public import ButterflyQueues.ClippedComparison
 set_option linter.style.header false
 set_option backward.isDefEq.respectTransparency false
@@ -40,9 +40,9 @@ theorem nodeBound_eq_paper (rate : NNReal) (p : unitInterval)
       (((rate : ℝ) * (p : ℝ)) / (1 - (rate : ℝ) * (p : ℝ)) +
         ((rate : ℝ) * (1 - (p : ℝ))) / (1 - (rate : ℝ) * (1 - (p : ℝ)))) := by
   have hQ : 0 ≤ (portRate rate p false : ℝ) / (1 - (portRate rate p false : ℝ)) :=
-    div_nonneg (NNReal.coe_nonneg _) (sub_pos.mpr (LCFSRoutedSwitch.port_load rate p hLoad false)).le
+    div_nonneg (NNReal.coe_nonneg _) (sub_pos.mpr (PSAuxiliarySwitch.port_load rate p hLoad false)).le
   have hP : 0 ≤ (portRate rate p true : ℝ) / (1 - (portRate rate p true : ℝ)) :=
-    div_nonneg (NNReal.coe_nonneg _) (sub_pos.mpr (LCFSRoutedSwitch.port_load rate p hLoad true)).le
+    div_nonneg (NNReal.coe_nonneg _) (sub_pos.mpr (PSAuxiliarySwitch.port_load rate p hLoad true)).le
   rw [nodeBound, ← ENNReal.ofReal_add hQ hP]
   congr 1
   simp only [portRate, PoissonColourCounts.routing_rate, QueueInput.portProbability,
@@ -61,16 +61,16 @@ theorem recurrence (k : ℕ) (hr : 0 < rate) (hp : 0 < (p : ℝ)) (hp' : (p : �
   apply mean_le_of_clips _ (measurable_occupation (k + 1) hr hp hp' hLoad (n + 1) (by omega))
   intro cap
   let rootCap : ℝ := ∑ _v : Address (k + 1),
-    (LCFSFirstExpectation.portMean rate p false cap + LCFSFirstExpectation.portMean rate p true cap)
+    (PSFirstExpectation.portMean rate p false cap + PSFirstExpectation.portMean rate p true cap)
   let smallCap : ℝ := ∫ sample, clip cap (occupation k hr hp hp' hLoad n hn sample)
     ∂(NativeFifoHistory.model hr hp hp' hLoad k (by omega)).reference.base.measure
   have hRootPos : 0 ≤ rootCap := Finset.sum_nonneg (fun _ _ => add_nonneg
-    (LCFSFirstExpectation.port_mean_nonneg rate p false cap) (LCFSFirstExpectation.port_mean_nonneg rate p true cap))
+    (PSFirstExpectation.port_mean_nonneg rate p false cap) (PSFirstExpectation.port_mean_nonneg rate p true cap))
   have hSmallPos : 0 ≤ smallCap := integral_nonneg (fun _ => clip_nonneg cap _)
   have hClip : (∫ sample, clip cap (occupation (k + 1) hr hp hp' hLoad (n + 1) (by omega) sample)
       ∂(NativeFifoHistory.model hr hp hp' hLoad (k + 1) (by omega)).reference.base.measure) ≤
         ∑ _fixed : Component (k + 2) 1 (k + 1), (rootCap + smallCap) :=
-    GlobalPopulationObservations.stationary_clipped_le k hr p hp hp' hLoad cap n hn
+    PSGlobalPopulationObservations.stationary_clipped_le k hr p hp hp' hLoad cap n hn
   calc
     _ ≤ ENNReal.ofReal (∑ _fixed : Component (k + 2) 1 (k + 1), (rootCap + smallCap)) :=
       ENNReal.ofReal_le_ofReal hClip
@@ -82,6 +82,6 @@ theorem recurrence (k : ℕ) (hr : 0 < rate) (hp : 0 < (p : ℝ)) (hp' : (p : �
       apply Finset.sum_le_sum
       intro fixed hf
       apply add_le_add
-      · exact LCFSFirstExpectation.first_mean_bound (k + 1) hr p hp hp' hLoad cap
+      · exact PSFirstExpectation.first_mean_bound (k + 1) hr p hp hp' hLoad cap
       · exact ClippedComparison.clip_mean_le_mean _ cap (measurable_occupation k hr hp hp' hLoad n hn)
 end ButterflyQueues.StationaryPrefixRecurrence

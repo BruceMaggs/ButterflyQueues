@@ -1,7 +1,7 @@
 module
 public import ButterflyQueues.BoundaryPoissonInput
 public import ButterflyQueues.BoundaryBoundedExpectations
-public import ButterflyQueues.PoissonFifoPopulationComparison
+public import ButterflyQueues.PSPoissonFifoPopulationComparison
 set_option linter.style.header false
 set_option backward.isDefEq.respectTransparency false
 @[expose] public section
@@ -92,7 +92,9 @@ theorem mean_bound (k : ℕ) {rate : NNReal} (hr : 0 < rate) (hRate : (rate : �
   apply mean_le_of_clips _ (measurable_count active v)
   intro cap
   have h := le_of_tendsto_of_tendsto' (clipped_limit k hr hRate active v cap)
-    (LCFSFiniteExpectation.clip_limit hr hRate cap)
-    (fun n => PoissonFifoPopulationComparison.clipped_integral_le hr hRate cap (n : ℝ))
-  exact (ENNReal.ofReal_le_ofReal h).trans (LCFSFiniteExpectation.clip_mean_bound hr hRate cap)
+    (tendsto_const_nhds : Tendsto (fun _n : ℕ =>
+      ∫ path, clip cap (PSFirstExpectation.count 0 path) ∂PSCycles.pathLaw rate) atTop
+      (𝓝 (∫ path, clip cap (PSFirstExpectation.count 0 path) ∂PSCycles.pathLaw rate)))
+    (fun n => PSPoissonFifoPopulationComparison.clipped_integral_le hr hRate cap (n : ℝ))
+  exact (ENNReal.ofReal_le_ofReal h).trans (PSFirstExpectation.port_mean_bound hr hRate cap)
 end ButterflyQueues.BoundaryFirstMean

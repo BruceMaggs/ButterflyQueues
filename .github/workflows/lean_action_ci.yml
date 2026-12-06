@@ -18,3 +18,16 @@ jobs:
         uses: actions/checkout@v7
       - name: Build and check Lean proofs
         uses: leanprover/lean-action@v1
+
+      - name: Check reusable queueing imports and examples
+        run: |
+          lake env lean -j 1 examples/GenericQueue.lean
+          lake env lean -j 1 examples/ProcessorSharing.lean
+          lake env lean -j 1 examples/LCFSPreemptiveResume.lean
+          lake env lean -j 1 examples/DeterministicComparison.lean
+          lake env lean -j 1 examples/CampbellLittle.lean
+          lake env lean -j 1 verification/PublicAPI.lean
+      - name: Audit queueing proofs and PS network dependencies
+        run: |
+          lake env lean -j 1 verification/PSAudit.lean
+          lake env lean -j 1 verification/PSNetworkDependencyAudit.lean
