@@ -679,3 +679,5 @@ import ButterflyQueues.Queueing
 import ButterflyQueues.Queueing.MarkedMeasures
 
 import ButterflyQueues.Applications.Butterfly
+
+import ButterflyQueues.Applications.Hypercube

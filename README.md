@@ -80,3 +80,5 @@ proof. See the contribution guide for the complete check list.
 The former chronological README is preserved in the
 [historical development log](docs/archive/DEVELOPMENT_LOG.md). Its intermediate
 claims are historical; the theorem catalog describes the current public API.
+
+The [hypercube extension](docs/HYPERCUBE.md) proves stationary FIFO bounds with zero-service straight transfers: λp/(1−λp) per outgoing directed edge and dλp/(1−λp) per node, assuming only λp<1, including all routing and zero-traffic endpoints.
