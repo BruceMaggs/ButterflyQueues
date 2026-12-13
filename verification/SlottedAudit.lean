@@ -1,0 +1,75 @@
+import ButterflyQueues.Queueing.Slotted
+import ButterflyQueues.Applications.SlottedButterfly
+import Lean
+open Lean Elab Command
+
+elab "#check_slotted_axioms " target:ident : command => do
+  let declaration := target.getId
+  let _ ← getConstInfo declaration
+  let axioms ← collectAxioms declaration
+  let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+  for axiomName in axioms do
+    unless allowed.contains axiomName do
+      throwError m!"Unexpected axiom in {declaration}: {axiomName}"
+  logInfo m!"'{declaration}' depends on axioms: {axioms.toList}"
+
+#check_slotted_axioms ButterflyQueues.SlottedTime.Clock.down_le
+#check_slotted_axioms ButterflyQueues.SlottedTime.Clock.lt_down_add_width
+#check_slotted_axioms ButterflyQueues.SlottedTime.Clock.down_add_one
+#check_slotted_axioms ButterflyQueues.SlottedTime.round_fifo
+#check_slotted_axioms ButterflyQueues.SlottedTime.round_route
+#check_slotted_axioms ButterflyQueues.SlottedTime.round_merge
+#check_slotted_axioms ButterflyQueues.SlottedTime.round_network
+#check_slotted_axioms ButterflyQueues.SlottedTime.down_prefix
+#check_slotted_axioms ButterflyQueues.SlottedTime.advanced_cut
+#check_slotted_axioms ButterflyQueues.SlottedTime.advanced_prefix_population_window
+#check_slotted_axioms ButterflyQueues.SlottedTime.slotted_prefix_aligned
+#check_slotted_axioms ButterflyQueues.SlottedTime.slotted_cut_sandwich
+#check_slotted_axioms ButterflyQueues.SlottedTime.bilateral_fifo_rounding
+#check_slotted_axioms ButterflyQueues.SlottedPoissonBatches.batch_law
+#check_slotted_axioms ButterflyQueues.SlottedPoissonBatches.batches_independent
+#check_slotted_axioms ButterflyQueues.SlottedPoissonBatches.batch_mean
+#check_slotted_axioms ButterflyQueues.SlottedMarkedPopulation.batchPresence_eq_rounded
+#check_slotted_axioms ButterflyQueues.SlottedMarkedPopulation.inputPresence_eq_rounded
+#check_slotted_axioms ButterflyQueues.SlottedMarkedPopulation.batch_mean
+#check_slotted_axioms ButterflyQueues.SlottedMarkedPopulation.input_mean
+#check_slotted_axioms ButterflyQueues.SlottedMeanBounds.asynchronous_comparison
+#check_slotted_axioms ButterflyQueues.SlottedMeanBounds.downstream_delay
+#check_slotted_axioms ButterflyQueues.SlottedMeanBounds.paper_queue_bound
+
+#check_slotted_axioms ButterflyQueues.SlottedRoutingLaw.observed_joint_law
+#check_slotted_axioms ButterflyQueues.SlottedRoutingLaw.rawHistory_preserving
+#check_slotted_axioms ButterflyQueues.SlottedRoutingLaw.native_joint_law
+#check_slotted_axioms ButterflyQueues.SlottedSourceProvenance.root_records
+#check_slotted_axioms ButterflyQueues.SlottedSourceProvenance.rounded_root_births
+#check_slotted_axioms ButterflyQueues.SlottedSourceProvenance.native_input_and_routing_law
+#check_slotted_axioms ButterflyQueues.SlottedPhysicalService.rounded_packets
+#check_slotted_axioms ButterflyQueues.SlottedPhysicalService.first_records
+#check_slotted_axioms ButterflyQueues.SlottedPhysicalService.first_service
+#check_slotted_axioms ButterflyQueues.SlottedPhysicalService.next_records
+#check_slotted_axioms ButterflyQueues.SlottedPhysicalService.next_service
+#check_slotted_axioms ButterflyQueues.SlottedStationarity.roundStream_merge
+#check_slotted_axioms ButterflyQueues.SlottedStationarity.roundQueue
+#check_slotted_axioms ButterflyQueues.SlottedStationarity.joint_records_stationary
+#check_slotted_axioms ButterflyQueues.SlottedStationaryRecords.departure_roundPacket
+#check_slotted_axioms ButterflyQueues.SlottedStationaryRecords.mean_rounded
+#check_slotted_axioms ButterflyQueues.SlottedStationaryRecords.expected_eq
+#check_slotted_axioms ButterflyQueues.SlottedButterflyBound.queue_size_bound
+#check_slotted_axioms ButterflyQueues.SlottedBoundaryRecords.firstProcess
+#check_slotted_axioms ButterflyQueues.SlottedBoundaryRecords.first_mean_bound
+#check_slotted_axioms ButterflyQueues.SlottedBoundaryRecords.downstream_expected
+#check_slotted_axioms ButterflyQueues.SlottedBoundaryRecords.queue_size_bound
+#check_slotted_axioms ButterflyQueues.SlottedBoundaryLaw.input_and_routing_law
+#check_slotted_axioms ButterflyQueues.SlottedBoundaryLaw.zero_input_and_routing_law
+#check_slotted_axioms ButterflyQueues.SlottedFifoButterfly.interior
+#check_slotted_axioms ButterflyQueues.SlottedFifoButterfly.boundary
+#check_slotted_axioms ButterflyQueues.SlottedFifoButterfly.zero
+#check_slotted_axioms ButterflyQueues.SlottedFifoButterfly.canonicalDriven
+#check_slotted_axioms ButterflyQueues.SlottedFifoButterfly.input_and_routing_law
+#check_slotted_axioms ButterflyQueues.SlottedFifoButterfly.driving_sources_eq_records
+#check_slotted_axioms ButterflyQueues.SlottedFifoButterfly.queue_size_bound
+#check_slotted_axioms ButterflyQueues.SlottedFifoButterfly.downstream_queue_size_bound
+#check_slotted_axioms ButterflyQueues.SlottedFifoButterfly.phase_average_queue_size_bound
+#check_slotted_axioms ButterflyQueues.SlottedFifoButterfly.integrable_population
+#check_slotted_axioms ButterflyQueues.SlottedFifoButterfly.real_queue_size_bound
+#check_slotted_axioms ButterflyQueues.SlottedFifoButterfly.certified_queue_size_bound

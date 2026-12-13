@@ -12,6 +12,7 @@ Loynes workload coupling, and Campbell/Palm/Little identities.
 - [Theorem catalog and exact assumptions](docs/THEOREMS.md)
 - [Architecture and contribution guide](docs/ARCHITECTURE.md)
 - [Butterfly theorem and proof map](docs/BUTTERFLY.md)
+- [Slotted-time butterfly bounds and joint input/routing law](docs/SLOTTED_TIME.md)
 
 ```lean
 import ButterflyQueues.Queueing.ProcessorSharing

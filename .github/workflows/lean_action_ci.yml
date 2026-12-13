@@ -27,6 +27,7 @@ jobs:
           lake env lean -j 1 examples/DeterministicComparison.lean
           lake env lean -j 1 examples/CampbellLittle.lean
           lake env lean -j 1 examples/Hypercube.lean
+          lake env lean -j 1 examples/Slotted.lean
           lake env lean -j 1 verification/PublicAPI.lean
       - name: Audit queueing proofs and PS network dependencies
         run: |
@@ -34,3 +35,5 @@ jobs:
           lake env lean -j 1 verification/PSNetworkDependencyAudit.lean
           lake env lean -j 1 verification/HypercubeAudit.lean
           lake env lean -j 1 verification/HypercubeNetworkDependencyAudit.lean
+          lake env lean -j 1 verification/SlottedAudit.lean
+          lake env lean -j 1 verification/SlottedNetworkDependencyAudit.lean
