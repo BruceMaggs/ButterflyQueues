@@ -95,6 +95,12 @@ with relabeled butterfly paths. All FIFO population and routing-law results
 refer to routing by local arrival order, without matching fixed packet
 identities across service disciplines.
 
+## Slotted-time work
+
+The complete stationary slotted hypercube application is described in
+[SLOTTED_HYPERCUBE.md](SLOTTED_HYPERCUBE.md), with per-edge and per-node
+bounds, a joint Poisson-source/routing-law certificate, and phase averages.
+
 ## Checks
 
 ```text

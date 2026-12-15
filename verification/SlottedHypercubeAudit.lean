@@ -1,0 +1,34 @@
+import ButterflyQueues.Applications.SlottedHypercube
+import Lean
+open Lean Elab Command
+
+elab "#check_slotted_hypercube_axioms " target:ident : command => do
+  let declaration := target.getId
+  let _ ← getConstInfo declaration
+  let axioms ← collectAxioms declaration
+  let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+  for axiomName in axioms do
+    unless allowed.contains axiomName do
+      throwError m!"Unexpected axiom in {declaration}: {axiomName}"
+  logInfo m!"'{declaration}' depends on axioms: {axioms.toList}"
+
+#check_slotted_hypercube_axioms ButterflyQueues.BilateralStreamAlignment.time_eq_shift
+#check_slotted_hypercube_axioms ButterflyQueues.SlottedBilateralAlignment.align_covariance
+#check_slotted_hypercube_axioms ButterflyQueues.SlottedBilateralAlignment.routing_joint_law
+#check_slotted_hypercube_axioms ButterflyQueues.SlottedBypassLayer.arrivals_points
+#check_slotted_hypercube_axioms ButterflyQueues.SlottedBypassLayer.diagonal_recursion
+#check_slotted_hypercube_axioms ButterflyQueues.SlottedBypassPacketHistory.selected_lifetimes
+#check_slotted_hypercube_axioms ButterflyQueues.SlottedBypassPacketHistory.localRealization
+#check_slotted_hypercube_axioms ButterflyQueues.BypassPacketRates.nativeProcess_rate
+#check_slotted_hypercube_axioms ButterflyQueues.SlottedHypercubeInterior.per_edge_bound
+#check_slotted_hypercube_axioms ButterflyQueues.SlottedHypercubeInputLaw.rawHistory_preserving
+#check_slotted_hypercube_axioms ButterflyQueues.SlottedHypercubeInputLaw.root_births
+#check_slotted_hypercube_axioms ButterflyQueues.SlottedHypercubeInputLaw.input_and_routing_law
+#check_slotted_hypercube_axioms ButterflyQueues.SlottedHypercubeFifo.per_edge_bound
+#check_slotted_hypercube_axioms ButterflyQueues.SlottedHypercubeFifo.per_node_bound
+#check_slotted_hypercube_axioms ButterflyQueues.SlottedHypercubeFifo.certified_per_edge_bound
+#check_slotted_hypercube_axioms ButterflyQueues.SlottedHypercubeFifo.driving_sources_eq_records
+#check_slotted_hypercube_axioms ButterflyQueues.SlottedHypercubeFifo.real_per_edge_bound
+#check_slotted_hypercube_axioms ButterflyQueues.SlottedHypercubeFifo.real_per_node_bound
+#check_slotted_hypercube_axioms ButterflyQueues.SlottedHypercubeFifo.phase_average_per_edge_bound
+#check_slotted_hypercube_axioms ButterflyQueues.SlottedHypercubeFifo.phase_average_per_node_bound

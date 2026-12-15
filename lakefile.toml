@@ -1,7 +1,7 @@
 name = "ButterflyQueues"
 version = "0.1.0"
 keywords = ["queueing-theory", "probability", "lean4", "mathlib", "butterfly-networks"]
-defaultTargets = ["ButterflyQueues", "ButterflyQueues.Applications.SlottedButterfly"]
+defaultTargets = ["ButterflyQueues", "ButterflyQueues.Applications.SlottedButterfly", "ButterflyQueues.Applications.SlottedHypercube"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
